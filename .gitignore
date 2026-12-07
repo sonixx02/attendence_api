@@ -9,7 +9,7 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Working notes (not for submission)
+# Local working notes
 WALKTHROUGH_LOG.md
 
 # IDE
