@@ -1,7 +1,6 @@
 # DATA_MODEL.md: what is stored in MongoDB
 
-This file describes the two collections the grader **seeds directly into MongoDB**. Your code must read them exactly as
-described here, and what your code writes must look the same. The HTTP contract and the business rules (R1 - R10) live in
+This document describes the two MongoDB collections and their expected read/write schema. The HTTP contract and the business rules (R1 - R10) live in
 `openapi.yaml`; this file refers to rules by number and does not repeat them.
 
 | | |
@@ -31,7 +30,7 @@ One document per employee.
 | Field | Type | Notes |
 |---|---|---|
 | `_id` | ObjectId | **Internal to MongoDB.** Never accepted or returned by the API; do not use it to identify employees. |
-| `emp_code` | string | **The employee's identifier everywhere in this assignment.** A customer-generated business code assigned by the customer's HR team, for example `EMP0001`. It must be unique and never changes. It is **not** the `_id`. |
+| `emp_code` | string | **The employee's identifier throughout the API.** A customer-generated business code assigned by the customer's HR team, for example `EMP0001`. It must be unique and never changes. It is **not** the `_id`. |
 | `name` | string | |
 | `email` | string | |
 | `department` | string | Case-sensitive. |
@@ -91,7 +90,7 @@ document; the day has simply not been recorded.
 
 `work_hours`, `late_minutes`, `overtime_minutes` and `half_day` are written by the API, and only by the API, when it
 punches in, punches out or corrects a record. Analytics must **read the stored values** and not recompute them from the
-punch times. In the grader's seeded data the stored values are what the analytics are defined over.
+punch times. Analytics use the stored derived values.
 
 For a record your own code writes:
 
@@ -109,7 +108,7 @@ write to it. Each correction appends exactly one entry; entries are never edited
 | Field | Type | Notes |
 |---|---|---|
 | `at` | BSON date | When the correction was made. |
-| `by` | string | Who made it (free text, no authentication in this assignment). |
+| `by` | string | Who made it (free text, authentication is not implemented). |
 | `reason` | string | Why. |
 | `changes` | object | One key per field that **actually changed**, each `{ "from": ..., "to": ... }`. Keys can be `status`, `punch_in`, `punch_out`, `work_hours`, `late_minutes`, `overtime_minutes`, `half_day`. |
 
@@ -121,9 +120,7 @@ are epoch milliseconds. This is easy to forget because the dates sit inside a ne
 The files in `sample_data/` hold these documents as MongoDB Extended JSON, so you can load them with
 `python sample_seed.py` or `mongoimport --jsonArray` (`_id` is omitted; MongoDB generates it).
 
-**They show the shapes only.** The grader's dataset is much larger and contains cases that these nine do not (ties, weekend
-records, employees with no logs at all, people who join mid-month, and more). Passing on this sample proves nothing about
-the analytics.
+**These examples illustrate document shapes only.** Additional scenarios include ties, weekend records, employees with no logs and mid-month joiners. Sample data alone is not sufficient to validate analytics.
 
 ### 1. Normal full day
 Punched in 09:28 IST, out 18:35 IST. Inside grace, overtime 5 min is under the 30-minute minimum.
