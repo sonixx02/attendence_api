@@ -3,12 +3,11 @@ info:
   title: Employee Attendance & Analytics API
   version: 2.0.0
   description: |
-    Contract for the HROne engineering assignment. Your FastAPI app must follow this document exactly: paths, methods,
-    parameter names, status codes and response field names. All code lives in `app/main.py` and must start with
-    `uvicorn app.main:app --port 8000`.
+    HTTP contract for the employee attendance and analytics service, originally developed for an HROne engineering exercise.
+    The FastAPI application is implemented in `app/main.py` and runs with `uvicorn app.main:app --port 8000`.
 
     **Where things are defined.** This file defines the HTTP contract and the business rules R1-R10. What is stored in
-    MongoDB (collections, field types, what the grader seeds, nine sample documents) is defined in `DATA_MODEL.md`.
+    MongoDB (collections, field types, sample documents) is defined in `DATA_MODEL.md`.
 
     ## Configuration
     `MONGO_URI` and `MONGO_DB` are read from environment variables (a local `.env` is fine; real environment variables
@@ -370,7 +369,7 @@ paths:
         built exactly as that endpoint builds it** (same filters, sort, pagination), and returns the raw explain output.
         Accepts the same query parameters as the endpoint it explains (for `department_trend` pass `department`,
         `from`, `to`; for `employee_monthly` pass `emp_code`, `month`; etc.). Missing required parameters -> 422.
-        The grader checks that the plan contains `IXSCAN` and no `COLLSCAN`, on a ~100k-record dataset.
+        The performance target is an index scan (`IXSCAN`) without a collection scan (`COLLSCAN`) on a dataset of approximately 100,000 records.
       parameters:
         - name: endpoint
           in: path
@@ -474,7 +473,7 @@ components:
           example: EMP0001
           description: |
             The customer's own employee code, supplied by the client. Unique and immutable. Not MongoDB's `_id`.
-            Format for this assignment: `EMP` followed by 4-6 digits.
+            Employee code format: `EMP` followed by 4-6 digits.
         name: {type: string, minLength: 1, maxLength: 100}
         email: {type: string, maxLength: 120, pattern: '^[^@\s]+@[^@\s]+\.[^@\s]+$'}
         department: {type: string, minLength: 1, maxLength: 50}
