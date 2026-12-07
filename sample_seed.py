@@ -5,8 +5,9 @@ Equivalent with the MongoDB tools:
   mongoimport --uri "$MONGO_URI" --db "$MONGO_DB" -c employees       --jsonArray --drop --file sample_data/employees.json
   mongoimport --uri "$MONGO_URI" --db "$MONGO_DB" -c attendance_logs --jsonArray --drop --file sample_data/attendance_logs.json
 
-The samples show document SHAPES only. The grader uses a much larger hidden dataset with cases they do not show.
-Passing on this sample does not mean your analytics are correct - re-read the business rules."""
+These samples illustrate the document schema and selected attendance scenarios.
+Warning: this script replaces the employees and attendance_logs collections' contents.
+Use a dedicated development database, never a production database."""
 import os
 import pathlib
 
