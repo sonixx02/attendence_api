@@ -1,7 +1,7 @@
 """Employee Attendance & Analytics API.
 
-The assignment deliberately keeps the service in this file.  The implementation
-focuses on the contract, atomic MongoDB writes, and aggregation-backed reports.
+The service focuses on the API contract, atomic MongoDB writes,
+and aggregation-backed reports.
 """
 import os
 import re
